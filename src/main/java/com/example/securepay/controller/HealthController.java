@@ -1,4 +1,4 @@
-package com.example.securepay;
+package com.example.securepay.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -13,11 +13,11 @@ import java.util.Map;
 public class HealthController {
 
     @Autowired
-    private DataSource dataSource;
+    private DataSource d1;
 
     @GetMapping("/health")
     public Map<String, String> checkHealth() {
-        try (Connection conn = dataSource.getConnection()) {
+        try (Connection conn = d1.getConnection()) {
             return Map.of("status", "OK", "db", "Connected");
         } catch (SQLException e) {
             return Map.of("status", "OK", "db", "Disconnected");
